@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#244b8f">
+  <title>한자 마스터</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header><div class="brand">漢字 MASTER <span>한자 마스터</span></div><button id="loginBtn">Google 로그인</button></header>
+  <main>
+    <section class="welcome">
+      <p class="eyebrow">한국어문회 급수 학습</p>
+      <h1>오늘도 한자 한 걸음!</h1>
+      <p>하루 새 한자 5개 · 매일 퀴즈 10문제</p>
+      <div id="account" class="muted">로그인하면 학습 기록이 기기에 관계없이 저장됩니다.</div>
+    </section>
+    <section class="toolbar">
+      <label>학습 급수
+        <select id="grade"><option>8급</option><option>7급</option><option>6급</option><option>5급</option></select>
+      </label>
+      <button id="logoutBtn" class="secondary" hidden>로그아웃</button>
+    </section>
+    <section class="stats">
+      <article><strong id="learnedCount">0</strong><span>오늘 학습</span></article>
+      <article><strong id="reviewCount">0</strong><span>복습 대상</span></article>
+      <article><strong id="streak">0</strong><span>연속 학습일</span></article>
+    </section>
+    <section class="panel">
+      <h2>오늘의 새 한자</h2>
+      <p class="muted">아래는 화면 및 저장 기능 확인을 위한 8급 예시 데이터입니다. 정식 급수 목록 검증 후 전체 데이터로 교체합니다.</p>
+      <div id="cards" class="hanja-grid"></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div><h2>오늘의 퀴즈</h2><p class="muted">10문제 · 한자 음과 뜻 확인</p></div><button id="startQuiz">퀴즈 시작</button></div>
+      <div id="quizArea" class="quiz-area">퀴즈 시작을 누르세요.</div>
+    </section>
+    <section class="panel">
+      <h2>학습 기록</h2>
+      <p id="syncStatus" class="muted">로그인 후 클라우드 저장 상태가 표시됩니다.</p>
+      <button id="saveProgress" class="secondary">기록 동기화</button>
+    </section>
+  </main>
+  <footer>가족 전용 학습 앱 · 한자 마스터</footer>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
