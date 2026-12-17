@@ -1,4 +1,4 @@
-const CACHE = "hanja-master-v2";
+const CACHE = "hanja-master-v3";
 const ASSETS = ["./", "./index.html", "./style.css", "./manifest.json"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));

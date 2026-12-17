@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {
-  getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
+  getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {
   getFirestore, doc, getDoc, setDoc, serverTimestamp
@@ -20,6 +20,17 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const provider = new GoogleAuthProvider();
+provider.setCustomParameters({ prompt: "select_account" });
+
+// Chrome on Android is more reliable with a full-page redirect than a popup.
+const isAndroidChrome = /Android/i.test(navigator.userAgent) && /Chrome\//i.test(navigator.userAgent) && !/EdgA|SamsungBrowser|OPR\//i.test(navigator.userAgent);
+
+// Complete a pending redirect sign-in after returning from Google.
+getRedirectResult(auth).catch(error => {
+  console.error("Google redirect sign-in failed:", error);
+  const account = document.getElementById("account");
+  if (account) account.textContent = "Google 로그인 오류: " + error.message;
+});
 
 const sample = [
   { h: "一", r: "일", m: "하나", w: "일요일" },
@@ -142,8 +153,16 @@ async function loadProgress() {
 }
 
 $("loginBtn").onclick = async () => {
-  try { await signInWithPopup(auth, provider); }
-  catch (e) { alert("로그인 실패: " + e.message); }
+  try {
+    if (isAndroidChrome) {
+      await signInWithRedirect(auth, provider);
+    } else {
+      await signInWithPopup(auth, provider);
+    }
+  } catch (e) {
+    console.error("Google sign-in failed:", e);
+    alert("로그인 실패: " + e.message);
+  }
 };
 $("logoutBtn").onclick = () => signOut(auth);
 onAuthStateChanged(auth, async u => {
