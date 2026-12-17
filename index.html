@@ -9,7 +9,13 @@
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <header><div class="brand">漢字 MASTER <span>한자 마스터</span></div><button id="loginBtn">Google 로그인</button></header>
+  <header>
+    <div class="brand">漢字 MASTER <span>한자 마스터</span></div>
+    <div class="header-actions">
+      <button id="loginBtn">Google 로그인</button>
+      <button id="logoutBtn" class="secondary" hidden>로그아웃</button>
+    </div>
+  </header>
   <main>
     <section class="welcome">
       <p class="eyebrow">한국어문회 급수 학습</p>
@@ -17,26 +23,65 @@
       <p>하루 새 한자 5개 · 매일 퀴즈 10문제</p>
       <div id="account" class="muted">로그인하면 학습 기록이 기기에 관계없이 저장됩니다.</div>
     </section>
+
     <section class="toolbar">
       <label>학습 급수
-        <select id="grade"><option>8급</option><option>7급</option><option>6급</option><option>5급</option></select>
+        <select id="grade">
+          <option>8급</option><option>7급</option><option>6급</option><option>5급</option>
+        </select>
       </label>
-      <button id="logoutBtn" class="secondary" hidden>로그아웃</button>
     </section>
+
     <section class="stats">
-      <article><strong id="learnedCount">0</strong><span>오늘 학습</span></article>
+      <article><strong id="learnedCount">0/5</strong><span>오늘 학습</span></article>
       <article><strong id="reviewCount">0</strong><span>복습 대상</span></article>
       <article><strong id="streak">0</strong><span>연속 학습일</span></article>
     </section>
+
+    <section class="panel">
+      <h2>내 계정 정보</h2>
+      <p class="muted">가족 연결에 필요한 UID입니다. 이메일이나 비밀번호가 아닌 UID만 가족에게 전달하세요.</p>
+      <div class="uid-row">
+        <code id="myUid">로그인 후 표시</code>
+        <button id="copyUid" class="secondary" disabled>UID 복사</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>가족 연결</h2>
+      <p class="muted">자녀 계정에서는 부모 UID를 등록하고, 부모 계정에서는 자녀 UID를 입력해 학습 현황을 확인합니다.</p>
+      <label class="field-label" for="parentUid">부모 UID 등록 (자녀 계정에서 입력)</label>
+      <input id="parentUid" type="text" autocomplete="off" placeholder="부모 계정 UID">
+      <button id="saveParent" class="secondary">부모 계정 연결</button>
+      <div class="divider"></div>
+      <label class="field-label" for="childUid">자녀 UID 입력 (부모 계정에서 입력)</label>
+      <input id="childUid" type="text" autocomplete="off" placeholder="자녀 계정 UID">
+      <button id="viewChild">자녀 학습현황 조회</button>
+      <div id="familyStatus" class="muted" aria-live="polite">가족 연결 상태가 여기에 표시됩니다.</div>
+      <div id="childProgress" class="child-progress" hidden></div>
+    </section>
+
     <section class="panel">
       <h2>오늘의 새 한자</h2>
-      <p class="muted">아래는 화면 및 저장 기능 확인을 위한 8급 예시 데이터입니다. 정식 급수 목록 검증 후 전체 데이터로 교체합니다.</p>
+      <p class="muted">현재는 기능 점검용 8급 예시 5자입니다. 정식 한국어문회 급수 전체 목록은 검증 후 추가해야 합니다.</p>
       <div id="cards" class="hanja-grid"></div>
+      <p class="muted">각 한자를 익힌 뒤 '학습 완료'를 눌러 기록하세요.</p>
     </section>
+
     <section class="panel">
-      <div class="panel-head"><div><h2>오늘의 퀴즈</h2><p class="muted">10문제 · 한자 음과 뜻 확인</p></div><button id="startQuiz">퀴즈 시작</button></div>
+      <div class="panel-head">
+        <div><h2>오늘의 퀴즈</h2><p class="muted">10문제 · 한자 음 확인</p></div>
+        <button id="startQuiz">퀴즈 시작</button>
+      </div>
       <div id="quizArea" class="quiz-area">퀴즈 시작을 누르세요.</div>
     </section>
+
+    <section class="panel">
+      <h2>복습 목록</h2>
+      <p class="muted">전날 학습한 한자와 퀴즈에서 틀린 한자를 표시합니다.</p>
+      <div id="reviewList" class="review-list">로그인 후 기록을 불러옵니다.</div>
+    </section>
+
     <section class="panel">
       <h2>학습 기록</h2>
       <p id="syncStatus" class="muted">로그인 후 클라우드 저장 상태가 표시됩니다.</p>

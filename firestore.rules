@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 본인 계정의 문서는 본인만 읽고 쓸 수 있습니다.
+    match /users/{userId}/{document=**} {
+      allow read, write: if request.auth != null
+                         && request.auth.uid == userId;
+    }
+
+    // 자녀가 자신의 settings/family 문서에 부모 UID를 직접 등록한 경우에만
+    // 해당 부모 계정이 자녀의 학습 요약(progress/summary)을 읽을 수 있습니다.
+    // 부모 계정에는 자녀 기록 쓰기 권한을 주지 않습니다.
+    match /users/{userId}/progress/{docId} {
+      allow read: if request.auth != null
+                  && (
+                    request.auth.uid == userId
+                    || (
+                      exists(/databases/$(database)/documents/users/$(userId)/settings/family)
+                      && get(/databases/$(database)/documents/users/$(userId)/settings/family).data.parentUid == request.auth.uid
+                    )
+                  );
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}
